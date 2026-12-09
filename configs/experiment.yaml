@@ -1,0 +1,31 @@
+project:
+  name: "formula-1-race-prediction"
+  start_season: 2014
+  end_season: 2026
+  random_seed: 42
+
+data:
+  jolpica_base_url: "https://api.jolpi.ca/ergast/f1"
+  open_meteo_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  request_delay_sec: 0.35
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  reports_dir: "reports"
+
+features:
+  rolling_windows: [3, 5, 10]
+  circuit_history_window: 3
+  elo_initial: 1500.0
+  elo_k_factor: 24.0
+
+splits:
+  train_end_season: 2023
+  val_season: 2024
+  test_seasons: [2025, 2026]
+
+targets:
+  primary: "is_podium"
+  secondary:
+    - "is_winner"
+    - "is_points"
+    - "finish_position"

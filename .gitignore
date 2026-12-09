@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Caches & large artifacts
+.fastf1_cache/
+data/raw/cache/
+mlruns/
+*.h5
+*.pt
+*.pkl
+*.joblib
+
+# Keep processed datasets small and tracked; ignore bulky temporary raw dumps if needed
+data/raw/*.json

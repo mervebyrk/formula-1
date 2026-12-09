@@ -1,0 +1,250 @@
+{
+  "rows": 5611,
+  "total_races": 275,
+  "season_min": 2014,
+  "season_max": 2026,
+  "num_features": 82,
+  "feature_columns": [
+    "qual_position",
+    "weather_temp_c",
+    "weather_humidity_pct",
+    "weather_precip_mm",
+    "weather_rain_mm",
+    "weather_wind_kmh",
+    "weather_cloud_pct",
+    "weather_is_wet",
+    "weather_is_warm",
+    "weather_is_cold",
+    "weather_is_cloudy",
+    "started_from_pit_lane",
+    "grid_position",
+    "grid_penalty_delta",
+    "q_reached_q2",
+    "q_reached_q3",
+    "qual_gap_to_pole_pct",
+    "teammate_grid_position",
+    "constructor_best_grid",
+    "qual_gap_to_teammate_pct",
+    "is_sprint_weekend",
+    "sprint_points_weekend",
+    "sprint_pos_delta_vs_grid",
+    "circuit_is_street",
+    "circuit_length_km",
+    "round_progress",
+    "reg_era",
+    "driver_age_years",
+    "is_home_race",
+    "driver_champ_points_pre",
+    "driver_points_gap_to_leader_pre",
+    "driver_champ_pos_pre",
+    "constructor_champ_points_pre",
+    "constructor_points_gap_to_leader_pre",
+    "constructor_champ_pos_pre",
+    "constructor_avg_finish_last_3",
+    "constructor_best_finish_last_3",
+    "constructor_podium_rate_last_3",
+    "constructor_points_avg_last_3",
+    "constructor_mech_dnf_rate_last_3",
+    "constructor_avg_finish_last_5",
+    "constructor_best_finish_last_5",
+    "constructor_podium_rate_last_5",
+    "constructor_points_avg_last_5",
+    "constructor_mech_dnf_rate_last_5",
+    "constructor_avg_finish_last_10",
+    "constructor_best_finish_last_10",
+    "constructor_podium_rate_last_10",
+    "constructor_points_avg_last_10",
+    "constructor_mech_dnf_rate_last_10",
+    "driver_experience_races",
+    "driver_avg_finish_last_3",
+    "driver_avg_grid_last_3",
+    "driver_avg_pos_gained_last_3",
+    "driver_podium_rate_last_3",
+    "driver_win_rate_last_3",
+    "driver_points_avg_last_3",
+    "driver_dnf_rate_last_3",
+    "driver_avg_finish_last_5",
+    "driver_avg_grid_last_5",
+    "driver_avg_pos_gained_last_5",
+    "driver_podium_rate_last_5",
+    "driver_win_rate_last_5",
+    "driver_points_avg_last_5",
+    "driver_dnf_rate_last_5",
+    "driver_avg_finish_last_10",
+    "driver_avg_grid_last_10",
+    "driver_avg_pos_gained_last_10",
+    "driver_podium_rate_last_10",
+    "driver_win_rate_last_10",
+    "driver_points_avg_last_10",
+    "driver_dnf_rate_last_10",
+    "driver_circuit_avg_finish_hist",
+    "driver_circuit_podium_rate_hist",
+    "constructor_circuit_avg_finish_hist",
+    "driver_wet_avg_finish_hist",
+    "driver_elo_pre",
+    "constructor_elo_pre",
+    "driver_elo_vs_field",
+    "constructor_elo_vs_field",
+    "constructor_lineage",
+    "circuit_id"
+  ],
+  "id_columns": [
+    "race_id",
+    "season",
+    "round",
+    "race_date",
+    "driver_id",
+    "driver_name",
+    "driver_code",
+    "constructor_id",
+    "constructor_lineage",
+    "circuit_id",
+    "race_name",
+    "country"
+  ],
+  "target_columns": [
+    "finish_position",
+    "is_winner",
+    "is_podium",
+    "is_points",
+    "target_points"
+  ],
+  "missing_values_in_features": {},
+  "class_balance": {
+    "is_winner_rate": 0.049,
+    "is_podium_rate": 0.147,
+    "is_points_rate": 0.4901
+  },
+  "grid_baseline": {
+    "all": {
+      "races": 275,
+      "rows": 5611,
+      "grid_p1_winner_hit_rate": 0.5455,
+      "grid_top3_podium_precision_at_3": 0.6861
+    },
+    "2014_2023": {
+      "races": 204,
+      "rows": 4147,
+      "grid_p1_winner_hit_rate": 0.5294,
+      "grid_top3_podium_precision_at_3": 0.6912
+    },
+    "2024": {
+      "races": 24,
+      "rows": 479,
+      "grid_p1_winner_hit_rate": 0.4583,
+      "grid_top3_podium_precision_at_3": 0.6667
+    },
+    "2025_2026": {
+      "races": 47,
+      "rows": 985,
+      "grid_p1_winner_hit_rate": 0.6596,
+      "grid_top3_podium_precision_at_3": 0.6738
+    }
+  },
+  "seasons": [
+    {
+      "season": 2014,
+      "rounds": 19,
+      "rows": 407,
+      "drivers": 24,
+      "wet_races": 5,
+      "podium_rate": 0.14
+    },
+    {
+      "season": 2015,
+      "rounds": 19,
+      "rows": 378,
+      "drivers": 22,
+      "wet_races": 2,
+      "podium_rate": 0.1508
+    },
+    {
+      "season": 2016,
+      "rounds": 21,
+      "rows": 462,
+      "drivers": 24,
+      "wet_races": 2,
+      "podium_rate": 0.1364
+    },
+    {
+      "season": 2017,
+      "rounds": 20,
+      "rows": 400,
+      "drivers": 25,
+      "wet_races": 4,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2018,
+      "rounds": 21,
+      "rows": 420,
+      "drivers": 20,
+      "wet_races": 5,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2019,
+      "rounds": 21,
+      "rows": 420,
+      "drivers": 20,
+      "wet_races": 5,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2020,
+      "rounds": 17,
+      "rows": 340,
+      "drivers": 23,
+      "wet_races": 4,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2021,
+      "rounds": 22,
+      "rows": 440,
+      "drivers": 21,
+      "wet_races": 3,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2022,
+      "rounds": 22,
+      "rows": 440,
+      "drivers": 22,
+      "wet_races": 8,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2023,
+      "rounds": 22,
+      "rows": 440,
+      "drivers": 22,
+      "wet_races": 3,
+      "podium_rate": 0.15
+    },
+    {
+      "season": 2024,
+      "rounds": 24,
+      "rows": 479,
+      "drivers": 24,
+      "wet_races": 6,
+      "podium_rate": 0.1503
+    },
+    {
+      "season": 2025,
+      "rounds": 24,
+      "rows": 479,
+      "drivers": 21,
+      "wet_races": 4,
+      "podium_rate": 0.1503
+    },
+    {
+      "season": 2026,
+      "rounds": 23,
+      "rows": 506,
+      "drivers": 25,
+      "wet_races": 4,
+      "podium_rate": 0.1364
+    }
+  ]
+}

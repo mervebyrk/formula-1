@@ -1,5 +1,7 @@
 # Formula 1 Race Outcome Prediction (2014–2026 Hybrid Era)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mervebyrk/formula-1/blob/main/notebooks/01_colab_baseline_and_ml.ipynb)
+
 A modular, **leakage-free** machine learning pipeline for predicting Formula 1 Grand Prix outcomes (Podium Top-3, Race Winner, Points Finish, and Full Race Ranking) across the modern Hybrid Era (**2014–2026**).
 
 This project is a ground-up engineering and methodological rebuild of a 2024 M.Sc. thesis (*"Comparison of Machine Learning Approaches for Predicting Formula 1 Race Results"*), modernizing the data stack, eliminating post-race data leakage, introducing dynamic Elo & rolling pre-race features, and enabling lightweight local preparation with GPU/CPU training on **Google Colab Pro**.

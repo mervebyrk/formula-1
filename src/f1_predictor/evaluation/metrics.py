@@ -28,7 +28,8 @@ def evaluate_race_predictions(
         roc_auc_score,
     )
 
-    eval_df = df_meta[["season", "round", "is_winner", "is_podium", "finish_position", target_col]].copy()
+    cols = list(dict.fromkeys(["season", "round", "is_winner", "is_podium", "finish_position", target_col]))
+    eval_df = df_meta[cols].copy()
     eval_df["score"] = np.asarray(y_score, dtype=float)
     y_true = eval_df[target_col].to_numpy(dtype=int)
 

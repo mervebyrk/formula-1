@@ -1,0 +1,522 @@
+{
+  "experiment": "2A_SOTA_GPU",
+  "device": "cuda",
+  "dataset_rows": 5611,
+  "num_features": 90,
+  "ensemble_families": [
+    "CatBoost_RecencyWeighted",
+    "CatBoostRanker_YetiRank",
+    "TabICL_Foundation",
+    "RealMLP_PyTabKit",
+    "RaceSetTransformer_Hybrid"
+  ],
+  "ensemble_val_weights": {
+    "CatBoost_RecencyWeighted": 0.4551,
+    "CatBoostRanker_YetiRank": 0.0407,
+    "TabICL_Foundation": 0.0242,
+    "RealMLP_PyTabKit": 0.45,
+    "RaceSetTransformer_Hybrid": 0.03
+  },
+  "results": {
+    "val_2024": {
+      "Grid_Baseline": {
+        "roc_auc": 0.9206,
+        "pr_auc": 0.6573,
+        "races": 24,
+        "winner_top1_hits": "11/24",
+        "winner_top1_rate": 0.4583,
+        "podium_p3": 0.6667,
+        "spearman": 0.7298
+      },
+      "CatBoost_NativeCat_90f": {
+        "roc_auc": 0.9415,
+        "pr_auc": 0.6752,
+        "f1_pos": 0.6483,
+        "log_loss": 0.2186,
+        "brier_score": 0.0692,
+        "races": 24,
+        "winner_top1_hits": "12/24",
+        "winner_top1_rate": 0.5,
+        "podium_p3": 0.6389,
+        "spearman": 0.7329
+      },
+      "CatBoost_RecencyWeighted": {
+        "roc_auc": 0.9412,
+        "pr_auc": 0.6875,
+        "f1_pos": 0.6429,
+        "log_loss": 0.217,
+        "brier_score": 0.0687,
+        "races": 24,
+        "winner_top1_hits": "11/24",
+        "winner_top1_rate": 0.4583,
+        "podium_p3": 0.6389,
+        "spearman": 0.7429
+      },
+      "CatBoostRanker_YetiRank": {
+        "roc_auc": 0.9324,
+        "pr_auc": 0.6667,
+        "races": 24,
+        "winner_top1_hits": "13/24",
+        "winner_top1_rate": 0.5417,
+        "podium_p3": 0.6528,
+        "spearman": 0.7505
+      },
+      "CatBoostRanker_PairLogit": {
+        "roc_auc": 0.9255,
+        "pr_auc": 0.6287,
+        "races": 24,
+        "winner_top1_hits": "11/24",
+        "winner_top1_rate": 0.4583,
+        "podium_p3": 0.5833,
+        "spearman": 0.7484
+      },
+      "TabICL_Foundation": {
+        "roc_auc": 0.9336,
+        "pr_auc": 0.6466,
+        "f1_pos": 0.6187,
+        "log_loss": 0.2286,
+        "brier_score": 0.0728,
+        "races": 24,
+        "winner_top1_hits": "12/24",
+        "winner_top1_rate": 0.5,
+        "podium_p3": 0.625,
+        "spearman": 0.7487
+      },
+      "RealMLP_PyTabKit": {
+        "roc_auc": 0.9374,
+        "pr_auc": 0.6745,
+        "f1_pos": 0.6759,
+        "log_loss": 0.254,
+        "brier_score": 0.0739,
+        "races": 24,
+        "winner_top1_hits": "14/24",
+        "winner_top1_rate": 0.5833,
+        "podium_p3": 0.6528,
+        "spearman": 0.6491
+      },
+      "RaceSetTransformer_PL": {
+        "roc_auc": 0.9255,
+        "pr_auc": 0.6346,
+        "f1_pos": 0.5455,
+        "log_loss": 0.258,
+        "brier_score": 0.0817,
+        "races": 24,
+        "winner_top1_hits": "8/24",
+        "winner_top1_rate": 0.3333,
+        "podium_p3": 0.5694,
+        "spearman": 0.7302
+      },
+      "RaceSetTransformer_Hybrid": {
+        "roc_auc": 0.9281,
+        "pr_auc": 0.6341,
+        "f1_pos": 0.5734,
+        "log_loss": 0.2378,
+        "brier_score": 0.0781,
+        "races": 24,
+        "winner_top1_hits": "9/24",
+        "winner_top1_rate": 0.375,
+        "podium_p3": 0.5694,
+        "spearman": 0.7434
+      },
+      "SOTA_Ensemble_Equal": {
+        "roc_auc": 0.9354,
+        "pr_auc": 0.6755,
+        "f1_pos": 0.6154,
+        "log_loss": 0.2288,
+        "brier_score": 0.0702,
+        "races": 24,
+        "winner_top1_hits": "10/24",
+        "winner_top1_rate": 0.4167,
+        "podium_p3": 0.625,
+        "spearman": 0.7438
+      },
+      "SOTA_Ensemble_ValOpt": {
+        "roc_auc": 0.9413,
+        "pr_auc": 0.6907,
+        "f1_pos": 0.6714,
+        "log_loss": 0.2262,
+        "brier_score": 0.0685,
+        "races": 24,
+        "winner_top1_hits": "11/24",
+        "winner_top1_rate": 0.4583,
+        "podium_p3": 0.6667,
+        "spearman": 0.7376
+      }
+    },
+    "test_2025_2026": {
+      "Grid_Baseline": {
+        "roc_auc": 0.9235,
+        "pr_auc": 0.6889,
+        "races": 47,
+        "winner_top1_hits": "31/47",
+        "winner_top1_rate": 0.6596,
+        "podium_p3": 0.6738,
+        "spearman": 0.6514
+      },
+      "CatBoost_NativeCat_90f": {
+        "roc_auc": 0.9487,
+        "pr_auc": 0.7379,
+        "f1_pos": 0.7067,
+        "log_loss": 0.1965,
+        "brier_score": 0.0613,
+        "races": 47,
+        "winner_top1_hits": "23/47",
+        "winner_top1_rate": 0.4894,
+        "podium_p3": 0.695,
+        "spearman": 0.6414
+      },
+      "CatBoost_RecencyWeighted": {
+        "roc_auc": 0.9479,
+        "pr_auc": 0.7307,
+        "f1_pos": 0.6765,
+        "log_loss": 0.1968,
+        "brier_score": 0.0612,
+        "races": 47,
+        "winner_top1_hits": "26/47",
+        "winner_top1_rate": 0.5532,
+        "podium_p3": 0.695,
+        "spearman": 0.6591
+      },
+      "CatBoostRanker_YetiRank": {
+        "roc_auc": 0.9348,
+        "pr_auc": 0.6852,
+        "races": 47,
+        "winner_top1_hits": "20/47",
+        "winner_top1_rate": 0.4255,
+        "podium_p3": 0.6454,
+        "spearman": 0.6774
+      },
+      "CatBoostRanker_PairLogit": {
+        "roc_auc": 0.9334,
+        "pr_auc": 0.6465,
+        "races": 47,
+        "winner_top1_hits": "15/47",
+        "winner_top1_rate": 0.3191,
+        "podium_p3": 0.6454,
+        "spearman": 0.6744
+      },
+      "TabICL_Foundation": {
+        "roc_auc": 0.9448,
+        "pr_auc": 0.7359,
+        "f1_pos": 0.6915,
+        "log_loss": 0.2017,
+        "brier_score": 0.0634,
+        "races": 47,
+        "winner_top1_hits": "26/47",
+        "winner_top1_rate": 0.5532,
+        "podium_p3": 0.6879,
+        "spearman": 0.638
+      },
+      "RealMLP_PyTabKit": {
+        "roc_auc": 0.9453,
+        "pr_auc": 0.7423,
+        "f1_pos": 0.7103,
+        "log_loss": 0.2208,
+        "brier_score": 0.064,
+        "races": 47,
+        "winner_top1_hits": "26/47",
+        "winner_top1_rate": 0.5532,
+        "podium_p3": 0.7163,
+        "spearman": 0.5432
+      },
+      "RaceSetTransformer_PL": {
+        "roc_auc": 0.9422,
+        "pr_auc": 0.7161,
+        "f1_pos": 0.6288,
+        "log_loss": 0.2161,
+        "brier_score": 0.066,
+        "races": 47,
+        "winner_top1_hits": "22/47",
+        "winner_top1_rate": 0.4681,
+        "podium_p3": 0.6454,
+        "spearman": 0.6392
+      },
+      "RaceSetTransformer_Hybrid": {
+        "roc_auc": 0.9442,
+        "pr_auc": 0.7163,
+        "f1_pos": 0.6667,
+        "log_loss": 0.2062,
+        "brier_score": 0.0647,
+        "races": 47,
+        "winner_top1_hits": "22/47",
+        "winner_top1_rate": 0.4681,
+        "podium_p3": 0.6667,
+        "spearman": 0.6654
+      },
+      "SOTA_Ensemble_Equal": {
+        "roc_auc": 0.951,
+        "pr_auc": 0.7537,
+        "f1_pos": 0.6866,
+        "log_loss": 0.2064,
+        "brier_score": 0.0614,
+        "races": 47,
+        "winner_top1_hits": "27/47",
+        "winner_top1_rate": 0.5745,
+        "podium_p3": 0.6809,
+        "spearman": 0.6774
+      },
+      "SOTA_Ensemble_ValOpt": {
+        "roc_auc": 0.9519,
+        "pr_auc": 0.7534,
+        "f1_pos": 0.6929,
+        "log_loss": 0.2032,
+        "brier_score": 0.0603,
+        "races": 47,
+        "winner_top1_hits": "27/47",
+        "winner_top1_rate": 0.5745,
+        "podium_p3": 0.7092,
+        "spearman": 0.657
+      }
+    },
+    "test_2025": {
+      "Grid_Baseline": {
+        "roc_auc": 0.9304,
+        "pr_auc": 0.7358,
+        "races": 24,
+        "winner_top1_hits": "16/24",
+        "winner_top1_rate": 0.6667,
+        "podium_p3": 0.75,
+        "spearman": 0.6511
+      },
+      "CatBoost_NativeCat_90f": {
+        "roc_auc": 0.9513,
+        "pr_auc": 0.7845,
+        "f1_pos": 0.7376,
+        "log_loss": 0.1896,
+        "brier_score": 0.0561,
+        "races": 24,
+        "winner_top1_hits": "12/24",
+        "winner_top1_rate": 0.5,
+        "podium_p3": 0.75,
+        "spearman": 0.6359
+      },
+      "CatBoost_RecencyWeighted": {
+        "roc_auc": 0.9488,
+        "pr_auc": 0.7895,
+        "f1_pos": 0.7206,
+        "log_loss": 0.1921,
+        "brier_score": 0.0565,
+        "races": 24,
+        "winner_top1_hits": "13/24",
+        "winner_top1_rate": 0.5417,
+        "podium_p3": 0.75,
+        "spearman": 0.636
+      },
+      "CatBoostRanker_YetiRank": {
+        "roc_auc": 0.9407,
+        "pr_auc": 0.7439,
+        "races": 24,
+        "winner_top1_hits": "9/24",
+        "winner_top1_rate": 0.375,
+        "podium_p3": 0.7083,
+        "spearman": 0.6533
+      },
+      "CatBoostRanker_PairLogit": {
+        "roc_auc": 0.9325,
+        "pr_auc": 0.6676,
+        "races": 24,
+        "winner_top1_hits": "7/24",
+        "winner_top1_rate": 0.2917,
+        "podium_p3": 0.6806,
+        "spearman": 0.6464
+      },
+      "TabICL_Foundation": {
+        "roc_auc": 0.9485,
+        "pr_auc": 0.7818,
+        "f1_pos": 0.7517,
+        "log_loss": 0.1949,
+        "brier_score": 0.057,
+        "races": 24,
+        "winner_top1_hits": "14/24",
+        "winner_top1_rate": 0.5833,
+        "podium_p3": 0.7361,
+        "spearman": 0.6516
+      },
+      "RealMLP_PyTabKit": {
+        "roc_auc": 0.9555,
+        "pr_auc": 0.8076,
+        "f1_pos": 0.7483,
+        "log_loss": 0.2067,
+        "brier_score": 0.0586,
+        "races": 24,
+        "winner_top1_hits": "16/24",
+        "winner_top1_rate": 0.6667,
+        "podium_p3": 0.75,
+        "spearman": 0.5241
+      },
+      "RaceSetTransformer_PL": {
+        "roc_auc": 0.9475,
+        "pr_auc": 0.7555,
+        "f1_pos": 0.6765,
+        "log_loss": 0.2078,
+        "brier_score": 0.0592,
+        "races": 24,
+        "winner_top1_hits": "13/24",
+        "winner_top1_rate": 0.5417,
+        "podium_p3": 0.6944,
+        "spearman": 0.6277
+      },
+      "RaceSetTransformer_Hybrid": {
+        "roc_auc": 0.949,
+        "pr_auc": 0.7593,
+        "f1_pos": 0.7092,
+        "log_loss": 0.1981,
+        "brier_score": 0.0575,
+        "races": 24,
+        "winner_top1_hits": "13/24",
+        "winner_top1_rate": 0.5417,
+        "podium_p3": 0.7083,
+        "spearman": 0.6412
+      },
+      "SOTA_Ensemble_Equal": {
+        "roc_auc": 0.9542,
+        "pr_auc": 0.8028,
+        "f1_pos": 0.7299,
+        "log_loss": 0.1992,
+        "brier_score": 0.0567,
+        "races": 24,
+        "winner_top1_hits": "15/24",
+        "winner_top1_rate": 0.625,
+        "podium_p3": 0.7083,
+        "spearman": 0.6519
+      },
+      "SOTA_Ensemble_ValOpt": {
+        "roc_auc": 0.9543,
+        "pr_auc": 0.8076,
+        "f1_pos": 0.7194,
+        "log_loss": 0.1951,
+        "brier_score": 0.0557,
+        "races": 24,
+        "winner_top1_hits": "15/24",
+        "winner_top1_rate": 0.625,
+        "podium_p3": 0.7361,
+        "spearman": 0.6283
+      }
+    },
+    "test_2026": {
+      "Grid_Baseline": {
+        "roc_auc": 0.9169,
+        "pr_auc": 0.6482,
+        "races": 23,
+        "winner_top1_hits": "15/23",
+        "winner_top1_rate": 0.6522,
+        "podium_p3": 0.5942,
+        "spearman": 0.6516
+      },
+      "CatBoost_NativeCat_90f": {
+        "roc_auc": 0.9429,
+        "pr_auc": 0.6744,
+        "f1_pos": 0.6761,
+        "log_loss": 0.203,
+        "brier_score": 0.0663,
+        "races": 23,
+        "winner_top1_hits": "11/23",
+        "winner_top1_rate": 0.4783,
+        "podium_p3": 0.6377,
+        "spearman": 0.647
+      },
+      "CatBoost_RecencyWeighted": {
+        "roc_auc": 0.9445,
+        "pr_auc": 0.6696,
+        "f1_pos": 0.6324,
+        "log_loss": 0.2013,
+        "brier_score": 0.0655,
+        "races": 23,
+        "winner_top1_hits": "13/23",
+        "winner_top1_rate": 0.5652,
+        "podium_p3": 0.6377,
+        "spearman": 0.6833
+      },
+      "CatBoostRanker_YetiRank": {
+        "roc_auc": 0.9255,
+        "pr_auc": 0.6138,
+        "races": 23,
+        "winner_top1_hits": "11/23",
+        "winner_top1_rate": 0.4783,
+        "podium_p3": 0.5797,
+        "spearman": 0.7025
+      },
+      "CatBoostRanker_PairLogit": {
+        "roc_auc": 0.9302,
+        "pr_auc": 0.6217,
+        "races": 23,
+        "winner_top1_hits": "8/23",
+        "winner_top1_rate": 0.3478,
+        "podium_p3": 0.6087,
+        "spearman": 0.7036
+      },
+      "TabICL_Foundation": {
+        "roc_auc": 0.9387,
+        "pr_auc": 0.6754,
+        "f1_pos": 0.6301,
+        "log_loss": 0.2082,
+        "brier_score": 0.0696,
+        "races": 23,
+        "winner_top1_hits": "12/23",
+        "winner_top1_rate": 0.5217,
+        "podium_p3": 0.6377,
+        "spearman": 0.6239
+      },
+      "RealMLP_PyTabKit": {
+        "roc_auc": 0.9338,
+        "pr_auc": 0.6707,
+        "f1_pos": 0.6713,
+        "log_loss": 0.234,
+        "brier_score": 0.0691,
+        "races": 23,
+        "winner_top1_hits": "10/23",
+        "winner_top1_rate": 0.4348,
+        "podium_p3": 0.6812,
+        "spearman": 0.5632
+      },
+      "RaceSetTransformer_PL": {
+        "roc_auc": 0.9332,
+        "pr_auc": 0.6523,
+        "f1_pos": 0.5781,
+        "log_loss": 0.2239,
+        "brier_score": 0.0725,
+        "races": 23,
+        "winner_top1_hits": "9/23",
+        "winner_top1_rate": 0.3913,
+        "podium_p3": 0.5942,
+        "spearman": 0.6512
+      },
+      "RaceSetTransformer_Hybrid": {
+        "roc_auc": 0.9346,
+        "pr_auc": 0.6623,
+        "f1_pos": 0.6222,
+        "log_loss": 0.2139,
+        "brier_score": 0.0715,
+        "races": 23,
+        "winner_top1_hits": "9/23",
+        "winner_top1_rate": 0.3913,
+        "podium_p3": 0.6232,
+        "spearman": 0.6907
+      },
+      "SOTA_Ensemble_Equal": {
+        "roc_auc": 0.9446,
+        "pr_auc": 0.6851,
+        "f1_pos": 0.6412,
+        "log_loss": 0.2132,
+        "brier_score": 0.0659,
+        "races": 23,
+        "winner_top1_hits": "12/23",
+        "winner_top1_rate": 0.5217,
+        "podium_p3": 0.6522,
+        "spearman": 0.7041
+      },
+      "SOTA_Ensemble_ValOpt": {
+        "roc_auc": 0.9468,
+        "pr_auc": 0.685,
+        "f1_pos": 0.6667,
+        "log_loss": 0.2107,
+        "brier_score": 0.0648,
+        "races": 23,
+        "winner_top1_hits": "12/23",
+        "winner_top1_rate": 0.5217,
+        "podium_p3": 0.6812,
+        "spearman": 0.687
+      }
+    }
+  }
+}

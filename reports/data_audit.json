@@ -3,7 +3,7 @@
   "total_races": 275,
   "season_min": 2014,
   "season_max": 2026,
-  "num_features": 82,
+  "num_features": 90,
   "feature_columns": [
     "qual_position",
     "weather_temp_c",
@@ -85,6 +85,14 @@
     "constructor_elo_pre",
     "driver_elo_vs_field",
     "constructor_elo_vs_field",
+    "grid_pct_rank",
+    "qual_gap_to_pole_zscore",
+    "driver_elo_race_rank",
+    "constructor_elo_race_rank",
+    "driver_form5_race_zscore",
+    "constructor_form5_race_zscore",
+    "grid_vs_expected_elo_rank",
+    "driver_vs_teammate_elo",
     "constructor_lineage",
     "circuit_id"
   ],

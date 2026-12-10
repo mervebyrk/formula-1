@@ -425,6 +425,41 @@ def build_features(
         if col in df.columns:
             df[col] = df[col].fillna(default_val)
 
+    # ---- 10b. Within-Race Relative Context Features (strictly from pre-race columns) ----
+    df = df.copy()
+    race_grp = df.groupby(["season", "round"])
+    race_grid_max = race_grp["grid_position"].transform("max").clip(lower=1.0)
+    df["grid_pct_rank"] = df["grid_position"] / race_grid_max
+
+    def _safe_zscore(s: pd.Series) -> pd.Series:
+        std = float(s.std(ddof=0))
+        if std < 1e-9 or np.isnan(std):
+            return pd.Series(0.0, index=s.index)
+        return (s - float(s.mean())) / std
+
+    df["qual_gap_to_pole_zscore"] = race_grp["qual_gap_to_pole_pct"].transform(_safe_zscore)
+    df["driver_elo_race_rank"] = race_grp["driver_elo_pre"].rank(ascending=False, method="average")
+    df["constructor_elo_race_rank"] = race_grp["constructor_elo_pre"].rank(
+        ascending=False, method="average"
+    )
+    df["driver_form5_race_zscore"] = race_grp["driver_avg_finish_last_5"].transform(_safe_zscore)
+    df["constructor_form5_race_zscore"] = race_grp["constructor_avg_finish_last_5"].transform(
+        _safe_zscore
+    )
+    # Positive => elite driver starting lower than expected (recovery candidate)
+    # Negative => slower car overqualified on 1-lap pace (regression risk in race)
+    df["grid_vs_expected_elo_rank"] = df["grid_position"] - df["driver_elo_race_rank"]
+
+    team_elo_grp = df.groupby(["season", "round", "constructor_id"])
+    team_elo_sum = team_elo_grp["driver_elo_pre"].transform("sum")
+    team_elo_cnt = team_elo_grp["driver_elo_pre"].transform("count")
+    teammate_elo = np.where(
+        team_elo_cnt > 1,
+        (team_elo_sum - df["driver_elo_pre"]) / (team_elo_cnt - 1),
+        df["driver_elo_pre"],
+    )
+    df["driver_vs_teammate_elo"] = df["driver_elo_pre"] - teammate_elo
+
     # ---- 11. Assemble final clean schema (drop ALL raw post-race helper columns) ----
     df = df.copy()
     df["is_winner"] = df["_is_winner"].astype(int)

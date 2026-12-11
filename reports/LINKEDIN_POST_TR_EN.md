@@ -34,7 +34,88 @@ LinkedIn'de **çoklu görsel galerisi (4 görsel)** veya **PDF Carousel** olarak
 
 ---
 
-## 1. Türkçe LinkedIn Paylaşımı (Kopyala-Yapıştır Hazır)
+## 0. Tek Postta Türkçe + İngilizce (Birleşik ~1.650 Karakter — Kopyala-Yapıştır Hazır)
+
+```text
+🇹🇷 2024'teki Formula 1 yüksek lisans tezimi sıfırdan denetledim; eski koddaki veri sızıntısını temizleyip projeyi 2014–2026 (13 sezon, 275 GP) için baştan kurdum. 🏎️🔍
+
+• Sıfır Sızıntı & CI: 90 yarış-öncesi öznitelik (Jolpica API, Open-Meteo, dinamik Elo) + otomatik pytest sızıntı testleri.
+• 6 Sezon Kayan Doğrulama (137 yarış): SOTA Ensemble (CatBoost + RealMLP + TabICL v2) 6/6 sezonda sıralama kuralını geçti (0.9450 AUC, p=0.0013); 2026'da +8.7 puan Podyum P@3 farkı.
+• Galip Modeli & Conformal: 2026'da %73.9 galip isabeti; %95 hedefte %95.7 kapsama; yağmurda %75 vs %66.7.
+• Sızıntı temizlenince OriginalSHIO & SHAP öznitelik seçimi modelleri güçlendirdi.
+
+Detaylı karşılaştırma raporu, makale taslağı ve kodlar GitHub'da! 👇
+
+---
+
+🇬🇧 I audited my 2024 Formula 1 M.Sc. thesis, fixed a post-race data leakage bug, and rebuilt the pipeline from scratch across 2014–2026 (13 seasons, 275 GPs). 🏎️🔍
+
+• Zero-Leakage & CI: 90 strictly pre-race features (Jolpica API, Open-Meteo, dynamic Elo) + automated pytest checks.
+• 6-Season Expanding CV (137 races): SOTA Ensemble (CatBoost + RealMLP + TabICL v2) beat Grid Baseline in 6/6 seasons (0.9450 AUC, p=0.0013) and +8.7 pts Podium P@3 in 2026.
+• Winner Softmax & Conformal: 73.9% winners in 2026; 95.7% coverage at 95% target; 75% vs 66.7% in wet races.
+• On clean data, OriginalSHIO & SHAP feature selection improved generalization.
+
+Full analysis, paper drafts & code on GitHub! 👇
+
+🌐 Live App / Canlı Demo: https://formula-1-v33aihygqborwfyi7urelj.streamlit.app/
+💻 GitHub: https://github.com/mervebyrk/formula-1
+
+#MachineLearning #DataScience #Formula1 #DeepLearning #CatBoost #Streamlit #YapayZeka
+```
+
+---
+
+## 1. Kısa Türkçe LinkedIn Paylaşımı (~1.250 Karakter — Kopyala-Yapıştır Hazır)
+
+```text
+2024'te tamamladığım Formula 1 yüksek lisans tezimi bu hafta sıfırdan denetledim ve eski kodumda çok öğretici bir veri sızıntısı (data leakage) yakaladım. 🏎️🔍
+
+Eski çalışmada %99,7 çıkan yapay başarının sebebi, yarış sonrası oluşan puan ve süre farkı sütunlarının eğitim verisinde kalmasıymış.
+
+Projeyi 2014–2026 Hibrit Dönemi (13 sezon, 275 GP, 5.611 pilot-yarış) için baştan inşa edip canlıya aldım:
+
+✅ Sıfır Sızıntı & CI: Yalnızca yarış-öncesi 90 öznitelik (Jolpica API, Open-Meteo hava durumu, dinamik Elo, takım soy ağacı) + otomatik pytest sızıntı testleri.
+✅ 6 Sezon Kayan Doğrulama (2021–2026, 137 yarış):
+• SOTA Ensemble (CatBoost + RealMLP + TabICL v2): 6/6 sezonda sıralama kuralını geçti (0.9450 AUC, p=0.0013); 2026'da +8.7 puan Podyum P@3 farkı.
+• CatBoost Winner Softmax: 4 sezon üst üste Pole'ü geçti (2026'da %73.9 galip isabeti).
+• LGBMRanker: En iyi tam grid sıralaması (Spearman 0.6697, p=0.00044).
+• Split Conformal Prediction: %95 hedefinde %95.7 kapsama; yağmurlu yarışlarda %75 vs %66.7 podyum isabeti.
+✅ Öznitelik Seçimi: Sızıntı temizlenince OriginalSHIO (88→34) ve SHAP modelleri çökertmek yerine güçlendirdi.
+
+🌐 Canlı Demo: https://formula-1-v33aihygqborwfyi7urelj.streamlit.app/
+💻 GitHub: https://github.com/mervebyrk/formula-1
+
+#MachineLearning #DataScience #Formula1 #DeepLearning #CatBoost #Streamlit #YapayZeka
+```
+
+---
+
+## 2. Short English LinkedIn Post (~1,150 Characters — Ready to Copy-Paste)
+
+```text
+I audited my 2024 Formula 1 M.Sc. thesis from scratch — and caught a subtle data leakage bug that flipped the original conclusion. 🏎️🔍
+
+Two post-race columns had slipped into the old feature matrix, inflating accuracy to 99.7%. So I rebuilt the pipeline cleanly across the full 2014–2026 Hybrid Era (13 seasons, 275 GPs, 5,611 starts) and deployed a live app:
+
+✅ Zero-Leakage & CI: 90 strictly pre-race features (Jolpica API, Open-Meteo weather, chronological Elo, unified constructor lineages) + automated perturbation tests.
+✅ 6-Season Expanding-Window CV (2021–2026, 137 unseen races):
+• SOTA Ensemble (CatBoost + RealMLP + TabICL v2): Beat Grid Baseline in 6/6 seasons (0.9450 ROC-AUC, Wilcoxon p=0.0013) and +8.7 pts Podium P@3 in 2026.
+• CatBoost Winner Softmax: Beat Pole Position in 4 straight seasons (73.9% winners in 2026).
+• LGBMRanker: Best full-grid ordering across 137 races (Spearman 0.6697, p=0.00044).
+• Split Conformal Prediction: 95.7% coverage at 95% target; 75% vs 66.7% in wet races.
+✅ Feature Selection Reversal: On clean data, OriginalSHIO (88→34) and SHAP improved generalization.
+
+🌐 Live App: https://formula-1-v33aihygqborwfyi7urelj.streamlit.app/
+💻 GitHub: https://github.com/mervebyrk/formula-1
+
+#MachineLearning #DataScience #Formula1 #DeepLearning #CatBoost #Streamlit
+```
+
+---
+
+## 3. Detaylı / Uzun Versiyonlar (LinkedIn Article / Medium İçin)
+
+### Türkçe Uzun Versiyon
 
 2024'te tamamladığım Formula 1 yüksek lisans tezimi bu hafta sıfırdan açıp modern mühendislik gözüyle denetledim — ve kendi eski kodumda çok öğretici bir **veri sızıntısı (data leakage)** yakaladım. 🏎️🔍
 

@@ -1,14 +1,17 @@
-"""Interactive Streamlit Dashboard for Formula 1 Race Prediction (2014-2026)."""
+"""Interactive Streamlit Dashboard for Formula 1 Race Prediction (2014-2026 + Live Mode)."""
 
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 import streamlit as st
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
 REPORTS = REPO_ROOT / "reports"
 
 st.set_page_config(
@@ -40,19 +43,20 @@ preds_df = load_predictions()
 exp1 = load_json("colab_benchmark_results.json")
 exp2a = load_json("colab_exp2a_sota_results.json")
 exp2b = load_json("colab_exp2b_results.json")
-err_sum = load_json("error_analysis_summary.json")
+exp3 = load_json("colab_exp3_expanding_cv.json")
 
-tab1, tab2, tab3, tab4 = st.tabs(
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
         "🏁 Race Explorer (2025–2026)",
-        "📊 Model Benchmark Arena",
+        "⚡ Live GP Predictor & Rain What-If",
+        "📊 Model Benchmark & 6-Season CV",
         "🔍 Error & Upset Analysis",
         "🎯 Conformal & SHAP Explainability",
     ]
 )
 
 # ------------------------------------------------------------------
-# TAB 1: RACE EXPLORER
+# TAB 1: RACE EXPLORER (2025-2026)
 # ------------------------------------------------------------------
 with tab1:
     if preds_df.empty:
@@ -116,9 +120,69 @@ with tab1:
             st.bar_chart(chart_df)
 
 # ------------------------------------------------------------------
-# TAB 2: MODEL BENCHMARK ARENA
+# TAB 2: LIVE UPCOMING GP PREDICTOR & RAIN WHAT-IF SIMULATOR
 # ------------------------------------------------------------------
 with tab2:
+    st.subheader("⚡ Live Race Predictor (Jolpica API + Open-Meteo Forecast + Saved CatBoost Models)")
+    st.write(
+        "Fetch Saturday Qualifying results from the free **Jolpica F1 API** and Sunday race-window weather "
+        "from **Open-Meteo**, or simulate **Dry vs. Wet** weather scenarios using the production models "
+        "(`models/catboost_podium_prod.cbm` & `models/catboost_winner_prod.cbm`)."
+    )
+    lc1, lc2, lc3, lc4 = st.columns([1, 1, 1.2, 1.2])
+    with lc1:
+        live_season = st.number_input("Season", min_value=2024, max_value=2030, value=2026, step=1)
+    with lc2:
+        live_round = st.number_input("Round", min_value=1, max_value=25, value=1, step=1)
+    with lc3:
+        weather_override = st.selectbox("Weather Scenario", ["Auto (Open-Meteo)", "Force Dry ☀️", "Force Wet 🌧️"])
+    with lc4:
+        model_mode = st.selectbox("Model Artifact", ["prod (2014–2025 + 2026 Cal)", "eval2024 (2014–2023 + 2024 Cal)"])
+
+    if st.button("🚀 Run Live Prediction", type="primary"):
+        try:
+            from f1_predictor.predict_race import build_upcoming_race_features, predict_from_saved_models
+
+            fw = True if "Wet" in weather_override else (False if "Dry" in weather_override else None)
+            mode_key = "prod" if model_mode.startswith("prod") else "eval2024"
+            with st.spinner("Fetching Qualifying + Weather & running CatBoost inference..."):
+                race_feats = build_upcoming_race_features(int(live_season), int(live_round), force_wet=fw)
+                live_out = predict_from_saved_models(race_feats, mode=mode_key)
+
+            st.success(
+                f"Predicted {int(live_season)} Round {int(live_round):02d} — {live_out['race_name'].iloc[0]} "
+                f"({'🌧️ Wet' if int(live_out['weather_is_wet'].max()) == 1 else '☀️ Dry'})"
+            )
+            top_win = live_out.sort_values("pred_win_prob", ascending=False).iloc[0]
+            m1, m2, m3 = st.columns(3)
+            m1.metric("Predicted Winner", top_win["driver_name"], f"{top_win['pred_win_prob']*100:.1f}% Win Prob")
+            m2.metric("Predicted Top-3", ", ".join(live_out.iloc[:3]["driver_code"].tolist()))
+            m3.metric("95% Conformal Contenders", f"{int(live_out['conformal_95_podium'].sum())} drivers")
+
+            disp_l = live_out[
+                ["driver_name", "constructor_lineage", "grid_position", "pred_win_prob", "pred_podium_prob", "conformal_95_podium"]
+            ].copy()
+            disp_l.columns = ["Driver", "Team", "Grid", "Win Prob", "Podium Prob", "95% Contender"]
+            disp_l["Grid"] = disp_l["Grid"].astype(int)
+            disp_l["Win Prob"] = (disp_l["Win Prob"] * 100).round(1).astype(str) + "%"
+            disp_l["Podium Prob"] = (disp_l["Podium Prob"] * 100).round(1).astype(str) + "%"
+            disp_l["95% Contender"] = disp_l["95% Contender"].map({1: "✅ Yes", 0: ""})
+            st.dataframe(disp_l, use_container_width=True, hide_index=True)
+        except Exception as exc:
+            st.error(f"Live prediction could not run: {exc}")
+
+# ------------------------------------------------------------------
+# TAB 3: MODEL BENCHMARK ARENA & 6-SEASON EXPANDING-WINDOW CV
+# ------------------------------------------------------------------
+with tab3:
+    if exp3 and "summary_mean_std" in exp3:
+        st.subheader("📈 6-Season Expanding-Window CV (2021–2026, 135 Races — Mean ± Std)")
+        st.dataframe(pd.DataFrame(exp3["summary_mean_std"]).T, use_container_width=True)
+        if (REPORTS / "exp3_expanding_cv_2021_2026.png").exists():
+            st.image(str(REPORTS / "exp3_expanding_cv_2021_2026.png"), use_container_width=True)
+        st.divider()
+
+    st.subheader("Single-Split Benchmark Arena (Train 2014–2023 → Val 2024 → Test 2025–2026)")
     split_choice = st.radio(
         "Evaluation Split",
         ["test_2025_2026", "test_2026", "test_2025", "val_2024"],
@@ -149,9 +213,9 @@ with tab2:
         c2.image(str(REPORTS / "exp2b_feature_selection.png"), caption="Experiment 2B — Feature Selection (OriginalSHIO vs SHAP)")
 
 # ------------------------------------------------------------------
-# TAB 3: ERROR & UPSET ANALYSIS
+# TAB 4: ERROR & UPSET ANALYSIS
 # ------------------------------------------------------------------
-with tab3:
+with tab4:
     if (REPORTS / "error_analysis_chart.png").exists():
         st.image(str(REPORTS / "error_analysis_chart.png"), use_container_width=True)
     err_md = REPORTS / "error_analysis_2025_2026.md"
@@ -159,9 +223,9 @@ with tab3:
         st.markdown(err_md.read_text(encoding="utf-8"))
 
 # ------------------------------------------------------------------
-# TAB 4: CONFORMAL & SHAP EXPLAINABILITY
+# TAB 5: CONFORMAL & SHAP EXPLAINABILITY
 # ------------------------------------------------------------------
-with tab4:
+with tab5:
     c_a, c_b = st.columns(2)
     with c_a:
         st.subheader("Split Conformal Prediction (Val 2024 → Test 2025–2026)")

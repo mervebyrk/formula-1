@@ -51,8 +51,9 @@ Re-evaluating the original thesis's central hypothesis on **leakage-free** data 
 
 ---
 
-## Visual Reports
+## Visual Reports & Summary
 
+- **Full Turkish Executive & Gap Report:** [reports/PROJE_OZET_RAPORU.md](reports/PROJE_OZET_RAPORU.md)
 - `reports/model_comparison.png` & `reports/shap_summary.png` — Experiment 1 (15 classical/GBDT models + SHAP)
 - `reports/exp2a_sota_comparison.png` — Experiment 2A (TabICL, RealMLP, CatBoostRanker, Race Set-Transformer, SOTA Ensemble)
 - `reports/exp2b_feature_selection.png` & `reports/exp2b_seq_and_conformal.png` — Experiment 2B (Feature Selection, Temporal GRU/LSTM, Winner Softmax, Conformal Coverage)

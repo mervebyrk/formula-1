@@ -92,19 +92,21 @@ Klasik modeller sadece *"X pilotu %62 podyuma çıkar"* der; ne kadar emin oldu�
 
 ---
 
-## 4. Eksik Kalan Kısımlar ve Önerilen Sonraki Adımlar
+## 4. Tamamlanan Ek Aşamalar & Opsiyonel İleri Adımlar
 
-Projede temel araştırma, veri hattı, sızıntı testleri ve 3 büyük deney paketi (Deney 1, 2A, 2B) **tamamlandı**. Şu an eksik veya isteğe bağlı olarak eklenebilecek kısımlar öncelik sırasıyla şunlardır:
+Öncelik listemizdeki ilk 4 ana aşama **tamamlanarak GitHub'a (`https://github.com/mervebyrk/formula-1`) gönderildi**:
+- ✅ **GitHub Push:** Tüm veri seti, kodlar, testler, deney raporları ve grafikler `main` dalında yayında.
+- ✅ **Eğitilmiş Model Kaydı & Yarış Tahmin CLI (`models/*.cbm` + `src/f1_predictor/predict_race.py`):** Toplam yalnızca ~488 KB boyutunda 4 CatBoost modeli (`prod` ve `eval2024`) ve tek komutla yarış tahmin tablosu üreten CLI hazır.
+- ✅ **2025–2026 Yarış Bazlı Hata Analizi (`reports/error_analysis_2025_2026.md` + `error_analysis_chart.png`):** Yağmurlu yarışlarda modelin Grid Baseline'ı **%75,0 vs. %66,7 (+8,3 puan)** geçtiği ve en zor 10 sürpriz yarışın dökümü eklendi.
+- ✅ **İnteraktif Streamlit Web Paneli (`app/streamlit_app.py`):** 4 sekmeli canlı yarış gezgini, model kıyaslama arenası, hata analizi ve Conformal/SHAP paneli hazır.
 
-| Öncelik | Eksik / Kalan Kısım | Mevcut Durum | Yapılırsa Ne Kazandırır? |
-| :-: | :--- | :--- | :--- |
-| **1 (Hemen)** | **GitHub'a Push İşlemi** | Tüm commit'ler yerelde `main` dalında hazır; henüz uzak repoya gönderilmedi. | Kodlar, grafikler, rapor ve Colab notebook'ları `github.com/mervebyrk/formula-1` üzerinde yayına girer. |
-| **2 (Yüksek)** | **Model Kaydetme & Canlı Yarış Tahmin Aracı (`predict_race.py`)** | Modeller kıyaslandı ancak eğitilmiş ağırlıklar kaydedilip yeni yarış tahmin eden bir CLI/fonksiyon yazılmadı. | Herhangi bir GP'nin sıralama turları bittikten hemen sonra tek komutla **podyum, galip ve Conformal kısa liste** tahmini alınabilir. |
-| **3 (Yüksek)** | **Yarış Bazlı Hata Analizi (Error Analysis)** | Genel metrikler çıkarıldı; modelin özellikle yanıldığı sürpriz yarışlar (yağmur, güvenlik aracı, DNF) tek tek listelenmedi. | Modelin zayıf noktalarını ve gerçek F1 dinamiklerini derinlemesine gösterir (hem makale hem mülakatlar için çok değerli). |
-| **4 (Orta)** | **İnteraktif Streamlit Web Paneli** | Henüz arayüz yok; çıktılar JSON ve PNG olarak `reports/` içinde. | Tarayıcıda yarış seçip gerçek sonuç vs. model tahmini, SHAP açıklaması ve Conformal olasılıklarını gösteren canlı portföy uygulaması olur. |
-| **5 (Orta)** | **FastF1 Antrenman & Lastik Verileri (FP1–FP3)** | Şu an Jolpica (sıralama/grid/sprint/sonuç) + Open-Meteo hava durumu kullanılıyor. | Colab'da 2018+ için serbest antrenman uzun sürüş temposu (*long-run pace*), pist sıcaklığı ve lastik hamuru eklenerek özellikle yarış temposu tahmini güçlendirilebilir. |
-| **6 (Opsiyonel)** | **Optuna Hiperparametre Ayarı & Çoklu Sezon Kayan CV** | Tek bir zamansal bölme (`<=2023 / 2024 / 2025-2026`) ve dengeli sabit parametrelerle çalışıldı. | 2021–2026 arası her sezon için kayan pencere (expanding-window) ortalama ± standart sapma verilerek akademik istatistiksel sağlamlık artırılır. |
-| **7 (Opsiyonel)** | **Akademik Makale Güncellemesi** | Eski tez makalesi 2024 tarihli sızıntılı verilere dayanıyor. | Bu yeni sızıntısız 2014–2026 sonuçlarıyla çok daha güçlü yeni bir konferans/dergi makalesi hazırlanabilir. |
+**Opsiyonel ileri geliştirme seçenekleri:**
+
+| Öncelik | Opsiyonel Geliştirme | Yapılırsa Ne Kazandırır? |
+| :-: | :--- | :--- |
+| **1** | **FastF1 Antrenman & Lastik Verileri (FP1–FP3)** | Colab'da 2018+ için serbest antrenman uzun sürüş temposu (*long-run pace*), pist sıcaklığı ve lastik hamuru eklenebilir. |
+| **2** | **Optuna Hiperparametre Ayarı & Çoklu Sezon Kayan CV** | 2021–2026 arası her sezon için kayan pencere (expanding-window) ortalama ± standart sapma verilerek akademik istatistiksel sağlamlık artırılır. |
+| **3** | **Akademik Makale Güncellemesi** | Eski tez makalesi bu yeni sızıntısız 2014–2026 sonuçlarıyla güncel bir dergi/konferans makalesine dönüştürülebilir. |
 
 ---
 

@@ -35,9 +35,13 @@ ml = [
 telemetry = [
     "fastf1>=3.4",
 ]
+app = [
+    "streamlit>=1.40",
+]
 
 [project.scripts]
 f1-build-dataset = "f1_predictor.pipeline:main"
+f1-predict-race = "f1_predictor.predict_race:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

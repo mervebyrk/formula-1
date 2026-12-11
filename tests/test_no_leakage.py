@@ -179,3 +179,32 @@ def test_processed_dataset_integrity_if_present() -> None:
     podiums_per_race = df.groupby(["season", "round"])["is_podium"].sum()
     assert (winners_per_race == 1).all()
     assert (podiums_per_race == 3).all()
+
+
+def test_prediction_cli_and_dashboard_artifacts() -> None:
+    """Verify saved models, 2025-2026 race predictions, CLI replay, and Streamlit syntax."""
+    root = Path(__file__).resolve().parents[1]
+    preds_path = root / "reports" / "test_2025_2026_race_predictions.parquet"
+    if not preds_path.exists():
+        pytest.skip("Precomputed test predictions not generated yet.")
+
+    from f1_predictor.predict_race import format_race_table, replay_test_race
+
+    r1 = replay_test_race(2026, 1)
+    assert len(r1) == 22
+    assert abs(float(r1["pred_win_prob"].sum()) - 1.0) < 0.02
+    assert "Australian Grand Prix" in format_race_table(r1)
+
+    # Verify all 4 CatBoost model binaries & metadata exist
+    for fname in [
+        "catboost_podium_prod.cbm",
+        "catboost_winner_prod.cbm",
+        "catboost_podium_eval2024.cbm",
+        "catboost_winner_eval2024.cbm",
+        "production_metadata.json",
+    ]:
+        assert (root / "models" / fname).exists()
+
+    # Verify Streamlit app compiles cleanly
+    app_src = (root / "app" / "streamlit_app.py").read_text(encoding="utf-8")
+    compile(app_src, str(root / "app" / "streamlit_app.py"), "exec")

@@ -1,0 +1,62 @@
+{
+  "breakdown": {
+    "All_2025_2026": {
+      "races": 47,
+      "model_podium_p3": 0.695,
+      "grid_podium_p3": 0.6738,
+      "model_winner_rate": 0.617,
+      "grid_winner_rate": 0.6596,
+      "conf95_podium_recall": 0.8227
+    },
+    "Season_2025": {
+      "races": 24,
+      "model_podium_p3": 0.75,
+      "grid_podium_p3": 0.75,
+      "model_winner_rate": 0.5833,
+      "grid_winner_rate": 0.6667,
+      "conf95_podium_recall": 0.8472
+    },
+    "Season_2026": {
+      "races": 23,
+      "model_podium_p3": 0.6377,
+      "grid_podium_p3": 0.5942,
+      "model_winner_rate": 0.6522,
+      "grid_winner_rate": 0.6522,
+      "conf95_podium_recall": 0.7971
+    },
+    "Dry_Races": {
+      "races": 39,
+      "model_podium_p3": 0.6838,
+      "grid_podium_p3": 0.6752,
+      "model_winner_rate": 0.6154,
+      "grid_winner_rate": 0.641,
+      "conf95_podium_recall": 0.8205
+    },
+    "Wet_Races": {
+      "races": 8,
+      "model_podium_p3": 0.75,
+      "grid_podium_p3": 0.6667,
+      "model_winner_rate": 0.625,
+      "grid_winner_rate": 0.75,
+      "conf95_podium_recall": 0.8333
+    },
+    "Permanent_Circuits": {
+      "races": 31,
+      "model_podium_p3": 0.7204,
+      "grid_podium_p3": 0.7097,
+      "model_winner_rate": 0.5806,
+      "grid_winner_rate": 0.6452,
+      "conf95_podium_recall": 0.871
+    },
+    "Street_Circuits": {
+      "races": 16,
+      "model_podium_p3": 0.6458,
+      "grid_podium_p3": 0.6042,
+      "model_winner_rate": 0.6875,
+      "grid_winner_rate": 0.6875,
+      "conf95_podium_recall": 0.7292
+    }
+  },
+  "perfect_races": 9,
+  "at_least_2_of_3": 39
+}

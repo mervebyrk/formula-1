@@ -54,9 +54,23 @@ Re-evaluating the original thesis's central hypothesis on **leakage-free** data 
 ## Visual Reports & Summary
 
 - **Full Turkish Executive & Gap Report:** [reports/PROJE_OZET_RAPORU.md](reports/PROJE_OZET_RAPORU.md)
+- **Race-by-Race Error Analysis (2025–2026):** [reports/error_analysis_2025_2026.md](reports/error_analysis_2025_2026.md) & `reports/error_analysis_chart.png`
 - `reports/model_comparison.png` & `reports/shap_summary.png` — Experiment 1 (15 classical/GBDT models + SHAP)
 - `reports/exp2a_sota_comparison.png` — Experiment 2A (TabICL, RealMLP, CatBoostRanker, Race Set-Transformer, SOTA Ensemble)
 - `reports/exp2b_feature_selection.png` & `reports/exp2b_seq_and_conformal.png` — Experiment 2B (Feature Selection, Temporal GRU/LSTM, Winner Softmax, Conformal Coverage)
+
+---
+
+## Interactive Dashboard & Race Prediction CLI
+
+```bash
+# Replay any unseen 2025–2026 Grand Prix prediction (zero ML dependencies needed)
+PYTHONPATH=src python -m f1_predictor.predict_race --season 2026 --round 1
+
+# Or launch the interactive Streamlit dashboard
+pip install -e ".[app]"
+streamlit run app/streamlit_app.py
+```
 
 ---
 

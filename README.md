@@ -1,5 +1,6 @@
 # Formula 1 Race Outcome Prediction (2014–2026 Hybrid Era)
 
+[![Live Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://formula-1-v33aihygqborwfyi7urelj.streamlit.app/)
 [![CI — Leakage & Integrity Tests](https://github.com/mervebyrk/formula-1/actions/workflows/ci.yml/badge.svg)](https://github.com/mervebyrk/formula-1/actions/workflows/ci.yml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mervebyrk/formula-1/blob/main/notebooks/01_colab_baseline_and_ml.ipynb)
 

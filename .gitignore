@@ -28,3 +28,7 @@ mlruns/
 
 # Keep processed datasets small and tracked; ignore bulky temporary raw dumps if needed
 data/raw/*.json
+
+# Local-only paper drafts and LinkedIn post templates (not published to GitHub)
+paper/
+reports/LINKEDIN_POST_TR_EN.md

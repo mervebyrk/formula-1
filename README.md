@@ -66,13 +66,10 @@ Re-evaluating the original thesis's central hypothesis on **leakage-free** data 
 
 ---
 
-## Papers, Reports & Social Launch
+## Visual Reports & Analysis
 
-- **Academic Manuscript Draft (English):** [paper/MANUSCRIPT_DRAFT_EN.md](paper/MANUSCRIPT_DRAFT_EN.md)
-- **Academic Manuscript Draft (Turkish):** [paper/MAKALE_TASLAGI_TR.md](paper/MAKALE_TASLAGI_TR.md)
 - **Detailed Old (2024 Thesis) vs. New (2026 SOTA) Comparison Article (Turkish):** [reports/ESKI_VE_YENI_CALISMA_KARSILASTIRMA.md](reports/ESKI_VE_YENI_CALISMA_KARSILASTIRMA.md)
 - **Executive & Status Summary (Turkish):** [reports/PROJE_OZET_RAPORU.md](reports/PROJE_OZET_RAPORU.md)
-- **LinkedIn Launch Posts (TR & EN):** [reports/LINKEDIN_POST_TR_EN.md](reports/LINKEDIN_POST_TR_EN.md)
 - **Race-by-Race Error Analysis (2025–2026):** [reports/error_analysis_2025_2026.md](reports/error_analysis_2025_2026.md) & `reports/error_analysis_chart.png`
 - `reports/exp3_expanding_cv_2021_2026.png` — 6-Season Expanding-Window CV & Rolling Conformal Coverage (2021–2026)
 - `reports/model_comparison.png` & `reports/shap_summary.png` — Experiment 1 (15 classical/GBDT models + SHAP)

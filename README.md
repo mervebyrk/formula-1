@@ -2,61 +2,105 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mervebyrk/formula-1/blob/main/notebooks/01_colab_baseline_and_ml.ipynb)
 
-A modular, **leakage-free** machine learning pipeline for predicting Formula 1 Grand Prix outcomes (Podium Top-3, Race Winner, Points Finish, and Full Race Ranking) across the modern Hybrid Era (**2014–2026**).
+A modular, **strictly leakage-free** machine learning & deep learning research pipeline predicting Formula 1 Grand Prix outcomes (Podium Top-3, Race Winner, Full Race Ranking, and Conformal Uncertainty Sets) across **13 Hybrid Era seasons (2014–2026, 275 races, 5,611 driver-race starts)**.
 
-This project is a ground-up engineering and methodological rebuild of a 2024 M.Sc. thesis (*"Comparison of Machine Learning Approaches for Predicting Formula 1 Race Results"*), modernizing the data stack, eliminating post-race data leakage, introducing dynamic Elo & rolling pre-race features, and enabling lightweight local preparation with GPU/CPU training on **Google Colab Pro**.
+This repository is a ground-up engineering and methodological rebuild of an M.Sc. thesis (*"Comparison of Machine Learning Approaches for Predicting Formula 1 Race Results"*, 2024), modernizing the data stack, mathematically eliminating post-race leakage, and benchmarking **2025–2026 State-of-the-Art (SOTA)** tabular foundation models, listwise neural rankers, true sequential RNNs, metaheuristic feature selection (`OriginalSHIO`), and split conformal prediction on **Google Colab Pro (Tesla T4 GPU)**.
 
-## Key Improvements Over the Original Thesis
+---
+
+## Key Improvements Over the Original 2024 Thesis
 
 | Dimension | Original Thesis (2024) | Rebuilt Pipeline (2026) |
 | :--- | :--- | :--- |
 | **Data Sources** | Ergast API (retired) + Selenium scraping | **Jolpica F1 API** (2014–2026) + **Open-Meteo Historical Weather API** |
 | **Leakage Control** | Post-race `points` & `filled_splits` leaked into `X` | Strict **Pre-Race Feature Contract** + automated perturbation tests (`pytest`) |
-| **Qualifying Signals** | Raw lap times binned across all tracks | Race-normalized `qual_gap_to_pole_pct`, `qual_gap_to_teammate_pct`, `grid_penalty_delta` |
-| **Constructor Continuity** | Partial manual renaming | Unified **Constructor Lineage** across 2014–2026 rebrands (e.g. Force India → Aston Martin, Sauber → Audi) |
-| **Temporal Validation** | Random split in several experiments | Strict chronological splits (Train `<=2023`, Val `2024`, Test `2025–2026`) |
-| **Evaluation** | Imbalanced Accuracy | ROC-AUC, PR-AUC, Log-Loss, Brier Score, **Top-1 Winner Hit Rate**, **Podium Precision@3**, Spearman Rank Corr |
-| **Workflow** | Scattered local notebooks | Modular `src/` package + tiny `.parquet` dataset + **Colab Pro** training notebooks |
+| **Feature Space** | 117 mostly one-hot columns | **90 high-signal pre-race features**: pole/teammate pace deltas, unified constructor lineage rolling form, chronological multiplayer **Elo**, within-race relative z-scores & ranks, Sprint & weather features |
+| **Temporal Validation** | Random split in several experiments | Strict chronological splits: **Train `2014–2023`** (204 races) → **Val `2024`** (24 races) → **Test `2025–2026`** (47 races, including the 2026 new regulation era) |
+| **Deep Learning** | Flat tabular features reshaped into LSTM `(F, 1)` | True **8-race Sequential PyTorch GRU / Attention-LSTM** + **Grid-Level PyTorch Race Set-Transformer (Plackett-Luce)** + **RealMLP** + **TabICL v2** |
+| **Uncertainty** | Point predictions only | **Split Conformal Prediction** with verified 90%/95% empirical coverage across 2025 & 2026 |
+
+---
+
+## Headline Benchmark Results (Unseen Test: 2025–2026, 47 Races)
+
+### 1. Podium Prediction (Top-3) & Ranking
+
+| Model Family | Model | Test ROC-AUC | Test PR-AUC | Test Podium P@3 | 2026 Podium P@3 | Brier (↓) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| *Baseline* | *Grid Position Rule* | *0.9235* | *0.6889* | *67.38%* | *59.42%* | *—* |
+| **Multi-Family SOTA** | **SOTA Ensemble (Val-2024 Opt)** | **0.9519** | **0.7534** | **70.92%** | **68.12%** (+8.7 pts) | **0.0603** |
+| **Tabular Deep Learning** | **RealMLP (PyTabKit)** | 0.9453 | 0.7423 | **71.63%** | **68.12%** (+8.7 pts) | 0.0640 |
+| **Gradient Boosting** | **CatBoost (NativeCat, 90f)** | 0.9487 | 0.7379 | 69.50% | 63.77% | 0.0613 |
+| **Sequential DL (PyTorch)** | **TemporalGRU Fusion (8-race seq)** | 0.9469 | 0.7493 | 68.79% | 63.77% | 0.0644 |
+| **Sequential DL (PyTorch)** | **TemporalAttnLSTM Fusion (8-race seq)** | 0.9451 | 0.7405 | 70.21% | 63.77% | 0.0676 |
+| **Foundation Model** | **TabICL v2 (Zero-Shot GPU)** | 0.9448 | 0.7359 | 68.79% | 63.77% | 0.0634 |
+| **Listwise Neural Ranker** | **Race Set-Transformer (Plackett-Luce)** | 0.9442 | 0.7163 | 66.67% | 62.32% | 0.0647 |
+| **Listwise GBDT Ranker** | **LGBMRanker** *(2026 Spearman: **0.7183**)* | 0.9417 | 0.7062 | 68.09% | 62.32% | — |
+
+### 2. Dedicated Race Winner (`is_winner`) Prediction + Per-Race Softmax
+- **`CatBoost_Winner_Softmax`**: **0.9771 Test ROC-AUC** (`Brier 0.0271`), **12/24** on Val 2024 (beating Grid Baseline `11/24`), and **17/23 (73.91%) in the 2026 new regulation era** — beating Grid Baseline (`15/23 = 65.22%`) by **+8.7 percentage points**!
+- **`TabICL_Winner_Softmax`** (Zero-Shot): **0.9735 Test ROC-AUC** (`Brier 0.0274`).
+
+### 3. Leakage-Free Feature Selection Showdown (`All 88` vs `SHAP Top-K` vs `OriginalSHIO`)
+Re-evaluating the original thesis's central hypothesis on **leakage-free** data revealed the exact opposite of the leaky-data artifact:
+- **`OriginalSHIO` (34/88 features — 61% compression):** **CatBoost** *improved* from `0.9455` → **`0.9486` ROC-AUC** (`PR-AUC 0.7161 → 0.7454`), **RandomForest** held `0.9490` AUC & `68.79%` P@3, **DecisionTree** jumped **+7.8 pts** (`57.45% → 65.25%` P@3), and **Naive Bayes** jumped (`0.8917 → 0.9054`, and **`0.9249` with SHAP Top-15**).
+
+### 4. Split Conformal Prediction (Calibrated on Val 2024 → Tested on 2025–2026)
+- **Target 90% coverage:** Achieved **91.78%** empirical coverage (**93.1%** in 2025, **90.5%** in 2026) with **99.0%** singleton certainty, shortlisting **3.15 contenders/race** (71.6% podium recall).
+- **Target 95% coverage:** Achieved **96.35%** empirical coverage (**96.5%** in 2025, **96.2%** in 2026) with **87.7%** singleton certainty, shortlisting **4.26 contenders/race** (83.0% podium recall).
+
+---
+
+## Visual Reports
+
+- `reports/model_comparison.png` & `reports/shap_summary.png` — Experiment 1 (15 classical/GBDT models + SHAP)
+- `reports/exp2a_sota_comparison.png` — Experiment 2A (TabICL, RealMLP, CatBoostRanker, Race Set-Transformer, SOTA Ensemble)
+- `reports/exp2b_feature_selection.png` & `reports/exp2b_seq_and_conformal.png` — Experiment 2B (Feature Selection, Temporal GRU/LSTM, Winner Softmax, Conformal Coverage)
+
+---
 
 ## Repository Structure
 
 ```text
 formula-1/
-├── configs/experiment.yaml                 # Season bounds, rolling windows, split config
+├── configs/experiment.yaml                      # Season bounds, rolling windows, split config
 ├── data/
-│   ├── raw/                                # Lightweight cached Jolpica & Open-Meteo parquet tables
-│   └── processed/                          # Clean, training-ready 2014-2026 dataset (.parquet & .csv)
+│   ├── raw/                                     # Cached Jolpica & Open-Meteo parquet tables (232 KB)
+│   └── processed/                               # Clean 2014-2026 dataset (654 KB .parquet + .csv)
 ├── notebooks/
-│   └── 01_colab_baseline_and_ml.ipynb      # Ready-to-run Colab Pro benchmark & SHAP notebook
-├── reports/
-│   └── data_audit.json                     # Automated dataset audit & Grid-Position baseline metrics
+│   ├── 01_colab_baseline_and_ml.ipynb           # Interactive Colab Pro starter notebook
+│   ├── 02a_sota_gpu_executed.ipynb              # Executed Experiment 2A Colab T4 GPU log
+│   └── 02b_seq_fs_conformal_executed.ipynb      # Executed Experiment 2B Colab T4 GPU log
+├── reports/                                     # JSON audit/benchmark outputs & publication charts
+├── scripts/
+│   ├── run_colab_benchmark.py                   # Experiment 1 (15 models + SMOTE + SHAP)
+│   ├── run_colab_exp2a_sota.py                  # Experiment 2A (TabICL, RealMLP, Set-Transformer, Ensemble)
+│   └── run_colab_exp2b_seq_fs_conformal.py      # Experiment 2B (GRU/LSTM, SHIO/SHAP FS, Winner, Conformal)
 ├── src/f1_predictor/
-│   ├── data/                               # jolpica_client.py, weather_client.py, mappings.py
-│   ├── features/                           # engineering.py, elo.py, schema.py
-│   ├── evaluation/                         # metrics.py
-│   └── pipeline.py                         # CLI entrypoint: f1-build-dataset
+│   ├── data/                                    # jolpica_client.py, weather_client.py, mappings.py
+│   ├── features/                                # engineering.py, elo.py, schema.py
+│   ├── evaluation/                              # metrics.py
+│   └── pipeline.py                              # CLI entrypoint: f1-build-dataset
 └── tests/
-    └── test_no_leakage.py                  # Perturbation zero-leakage & integrity test suite
+    └── test_no_leakage.py                       # Perturbation zero-leakage & integrity test suite
 ```
 
 ## Quickstart
 
-### 1. Local Data Preparation (Lightweight — No Heavy ML Libraries Required)
-
 ```bash
+# 1. Lightweight local data preparation & leakage verification
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-
-# Fetch 2014-2026 data & build leakage-free dataset
-f1-build-dataset
-
-# Verify zero data leakage and dataset integrity
+PYTHONPATH=src python -m f1_predictor.pipeline --use-cached-raw
 pytest -v
+
+# 2. Run GPU experiments on Google Colab Pro via google-colab-cli
+pip install google-colab-cli
+colab --auth oauth2 sessions
+colab new -s f1-gpu --gpu T4
+colab install -s f1-gpu catboost tabicl pytabkit shap
+colab upload -s f1-gpu data/processed/f1_dataset_2014_2026.parquet /content/f1_dataset_2014_2026.parquet
+colab exec -s f1-gpu --timeout 300 -f scripts/run_colab_exp2a_sota.py
+colab stop -s f1-gpu
 ```
-
-### 2. Model Training on Google Colab Pro
-
-1. Open `notebooks/01_colab_baseline_and_ml.ipynb` in Google Colab Pro.
-2. Set `REPO_URL` to your GitHub repository URL and run all cells.
-3. Download or commit `reports/colab_benchmark_results.json` to compare models and iterate on feature selection / deep learning architectures.
